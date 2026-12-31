@@ -165,8 +165,13 @@ tasks.register('convertSvgSources', SvgToVectorDrawableTask) {
 // Otherwise Android halves the xxxhdpi bitmaps before the launcher scales them up.
 tasks.register('prepareColorIcons', Sync) {
     from('src/main/res/drawable-xxxhdpi') {
-        ['chrome', 'discord', 'github', 'gmail', 'google_drive', 'google_search', 'google_sheets',
-         'instagram', 'youtube', 'youtube_music'].each { include "ios26_lg_${it}.webp" }
+        ['photos', 'camera', 'clock', 'books', 'contacts', 'wallet', 'phone', 'messages',
+         'notes', 'reminders', 'files', 'settings', 'appstore', 'game_hub', 'samsung_news',
+         'members', 'bixby', 'smart_switch', 'chrome', 'discord', 'github', 'gmail',
+         'google_drive', 'google_search', 'google_sheets', 'google_meet', 'google_maps',
+         'play_store', 'gemini', 'antigravity', 'instagram', 'youtube', 'youtube_music',
+         'naver', 'inflearn', 'kakao', 'parsec', 'focusflight', 'yes24', 'notion', 'chatgpt',
+         'netflix', 'pinterest'].each { include "ios26_lg_${it}.webp" }
     }
     into new File(colorResDir, 'drawable-xhdpi')
 }

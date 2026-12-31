@@ -5,8 +5,7 @@ const dir = path.resolve('app/src/main/res/drawable-xxxhdpi');
 const art = {};
 const paper = ['#fff', '#fff', '#f7f7f7', '#e9e9e9'];
 const ink = ['#2b2b2b', '#0a0a0b'];
-const green = ['#00f05a', '#00b71e'];
-const blue = ['#00beff', '#0063f7'];
+const green = ['#57f371', '#23bf3e'];
 const frost = ['#fff', '#fbfbff', '#c2ceff', '#929ffb'];
 const shape = 'M52 0H140Q192 0 192 52V140Q192 192 140 192H52Q0 192 0 140V52Q0 0 52 0Z';
 
@@ -46,62 +45,133 @@ function icon(name, colors, body, symbol = frost) {
 async function stock(name, colors, size, mode = 'full') {
     const source = sharp(path.join(dir, 'ios18_' + name + '.webp')).ensureAlpha();
     const data = await source.raw().toBuffer();
-    for (let i = 0; i < data.length; i += 4) {
-        const [r,g,b] = data.subarray(i,i+3);
-        if (mode === 'white') {
+    if (mode === 'white') {
+        for (let i = 0; i < data.length; i += 4) {
+            const [r,g,b] = data.subarray(i,i+3);
             const base = Math.min(r,g,b);
             const alpha = 255 - base;
             for (let k = 0; k < 3; ++k) data[i+k] = (data[i+k]-base)*255/(alpha || 1);
-            data[i+3] = name === 'photos' && Math.max(r,g,b)-base < 8 ? 0 : alpha;
-        } else if (mode === 'green') {
-            const t = Math.max(0, Math.min(1, (r-65)/100));
-            data[i+3] = t * 255;
-            data[i] = 255;
-            data[i+1] = 255;
-            data[i+2] = 255;
-        } else if (mode === 'lens') {
-            const distance = Math.hypot(i/4%192-95.5, Math.floor(i/768)-95.5);
-            data[i+3] = Math.min(255, Math.max(0, (77-distance)*255));
-            if (distance > 50 && distance < 69) data.fill(32, i, i+3);
+            data[i+3] = alpha;
         }
     }
-    let layer = sharp(data, {raw:{width:192,height:192,channels:4}});
-    if (mode === 'lens') layer = layer.modulate({saturation:0.8}).blur(0.65);
-    const png = await layer.png().toBuffer();
+    const png = await sharp(data, {raw:{width:192,height:192,channels:4}}).png().toBuffer();
     const img = `<image x="${96-size/2}" y="${96-size/2}" width="${size}" height="${size}" xlink:href="data:image/png;base64,${png.toString('base64')}"/>`;
-    if (mode === 'green') {
-        icon(name, colors, `<mask id="mark">${img}</mask><rect y="33" width="192" height="126" mask="url(#mark)" fill="${fg}"/>`,
-             ['#fff', '#edfff5', '#b4f8d2', '#59da96']);
-    } else {
-        icon(name, colors, img);
-    }
+    icon(name, colors, img);
 }
 
-// System symbols
-icon('notes', paper, fill('M0 0H192V48H0Z','#ffbe00') +
-    Array.from({length:15}, (_,i) => disk(12+i*12,54,2.1,'#b8ab8d')).join('') +
-    line('M25 94H167M25 143H167','#939395',3.4));
-icon('reminders',paper,[['#0084ff',46],['#ff4032',96],['#ff9300',146]].map(([c,y]) =>
-    `<g opacity=".36">${disk(41,y,17,c)}</g>`+disk(41,y,11.5,c)+line('M72 '+y+'h96','#b6b6b8',3.8)).join(''));
-icon('files',paper, fill('M24 135V52Q24 40 36 40H64C73 40 72 51 84 51H155Q168 51 168 65V135Z','#00bafb')+
-    '<rect x="24" y="56" width="144" height="84" rx="12" fill="white"/>'+
-    `<rect x="24" y="61" width="144" height="92" rx="12" fill="${fg}" ${edge}/>`,['#00beff','#00a5ed','#0099f9']);
-icon('settings',['#afadb4','#606062'],
-    rotate(36,line('M96 37V24','#f2f2f3',5.4)) +
-    '<circle cx="96" cy="96" r="59" stroke="url(#fg)" fill="none" stroke-width="9"/>'+
-    rotate(27,line('M96 59V52','#dfdee0',3.1)) +
-    '<circle cx="96" cy="96" r="38" stroke="#e1e0e3" fill="none" stroke-width="4"/>'+
-    rotate(3,line('M96 96H145Q154 96 154 86','#efeff0',10)) +
-    disk(96,96,13,'#efefef') + disk(96,96,6,'#858489'),['#fff','#c5c5ca']);
-icon('appstore',blue,
-    line('M85 42L153 155M107 42L39 155M36 119H156','#ffffff',17.4)+
-    line('M85 42L153 155M107 42L39 155M36 119H156','url(#fg)',15.4),
-    ['#fcffff','#b6edff','#86cbff']);
-icon('game_hub',['#ff6c4c','#ff1302'],
-    `<path ${edge} d="M39 72Q44 49 96 50T153 72L168 117C176 149 151 154 135 132L126 120H66L57 132C41 154 16 149 24 117Z" fill="${fg}"/>`+
-    line('M57 87H82M69.5 74.5V100','#ff381f',9)+disk(128,80,7.5,'#ff381f')+disk(113,96,7.5,'#ff381f'),
-    ['white','#fffafa','#ffaca1']);
-icon('samsung_news',paper,fill('M40 47Q40 39 48 39H65L152 126V145Q152 153 144 153H127L40 66ZM103 39H144Q152 39 152 47V88ZM40 103L90 153H48Q40 153 40 145Z',fg),['#ff5b6c','#ff2856']);
+// System symbols. Shadows sit behind the individual layers, inside the tile.
+const light = ['#fff','#fdfdfd','#f6f6f6','#f0f0f0','#ebebeb'];
+const soft = '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.2"/></filter>';
+const shade = (body, opacity = .24, offset = 4) =>
+    `<g filter="url(#soft)" transform="translate(2 ${offset})" opacity="${opacity}">${body}</g>`;
+const rect = (x,y,w,h,r,color) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${color}"/>`;
+const band = (r,color,width) => `<circle cx="96" cy="96" r="${r}" fill="none" stroke="${color}" stroke-width="${width}"/>`;
+
+icon('notes', light, fill('M0 0H192V50H0Z',fg) +
+    Array.from({length:15}, (_,i) => disk(12+i*12,53.7,2.25,'#bcb79f')).join('') +
+    line('M26 96H166M26 144H166','#bebebf',3.7), ['#ffdc3b','#ffd631','#ffda35','#ffe898']);
+icon('reminders',paper, soft + ['#407dff','#ff453a','#ff9300'].map((color,i) => {
+    const y = 48+i*48;
+    return shade(disk(40,y,15,color),.22) +
+        `<g opacity=".39">${disk(40,y,16.5,color)}</g>` + disk(40,y,10,color) +
+        line(`M70 ${y}h93`,'#bfbfbf',3.9);
+}).join(''));
+
+icon('files',light, soft + gradient('back',['#00bcff','#008af7']) +
+    gradient('face',['#04baff','#2aa8f6','#50a2e9','#6ab4f4']) +
+    shade(rect(25,50,144,106,12,'#0254c8'),.39,4) +
+    fill('M24 139V48Q24 38 34 38H64C73 38 72 49 83 49H158Q168 49 168 60V139Z','url(#back)') +
+    rect(29,54,134,78,7,'#fff') + rect(24,58,144,96,12,fg) +
+    rect(29,61,134,88,8,'url(#face)') + line('M31 61Q34 59 39 59H155Q160 59 162 62','#81deff',2),
+    ['#60d9ff','#23afff','#0085f9']);
+
+const petals = ['#ff8500','#ffcb00','#96d700','#18d68a','#2eb4f8','#a99eeb','#fb66b0','#ff5558'];
+const overlaps = ['#ff8400','#aeb605','#1dc422','#00aca5','#307cee','#a258be','#ff2849','#ff3910'];
+const flower = petals.map((color,i) =>
+    `<g transform="rotate(${i*45} 96 96)">${rect(75,19,42,66,21,color)}</g>`).join('');
+icon('photos',light,soft + shade(flower,.18,3) +
+    '<g opacity=".85">' + flower + '</g>' +
+    petals.map((_,i) => `<g transform="rotate(${i*45} 96 96)">` +
+        `<clipPath id="petal${i}">${rect(75,19,42,66,21,'white')}</clipPath>` +
+        `<g clip-path="url(#petal${i})" opacity=".91"><g transform="rotate(45 96 96)">` +
+        rect(75,19,42,66,21,overlaps[i]) + '</g></g>' +
+        '<rect x="76" y="20" width="40" height="64" rx="20" fill="none" stroke="white" stroke-width="2" stroke-opacity=".30"/></g>').join(''));
+
+// The concentric lens has a metal housing, a dark gasket and two curved reflections.
+icon('camera',['#dcdcdc','#c1c1c1','#a2a2a2'],soft +
+    gradient('housing',['#858585','#525253','#474748']) +
+    '<radialGradient id="glass"><stop stop-color="#39394f"/><stop offset=".54" stop-color="#29436a"/><stop offset=".88" stop-color="#393a54"/><stop offset="1" stop-color="#201e29"/></radialGradient>' +
+    shade(disk(96,96,76,'#000'),.18,4) + disk(96,96,77,'url(#housing)') +
+    disk(96,96,69,fg) + disk(96,96,51,'#171820') + disk(96,96,47,'url(#glass)') +
+    band(45,'#373347',1.5) + band(40,'#343144',1.6) +
+    '<filter id="glint"><feGaussianBlur stdDeviation="1.36"/></filter>' +
+    '<g filter="url(#soft)">' + line('M91 69Q77 69 70 88','#078bff',17) +
+    line('M120 99Q115 115 96 119','#0787ff',15) + line('M119 102Q114 113 103 118','#fff',10) + '</g>' +
+    '<g filter="url(#glint)">' +
+    fill('M88 66C79 66 60 88 68 93L85 94Q99 93 88 66Z','#dfeaff') +
+    line('M126 102Q122 123 99 126','#ccdaff',4.5) +
+    line('M131 105Q126 128 107 132','#b9d5ff',3) + '</g>' + disk(84,84,5,'white'),
+    ['#27282c','#232429','#3c3d41','#6c6e73']);
+
+// Combine the spokes and outer ring before shading to keep the joints smooth.
+const teeth = rotate(36,fill('M91.8 33Q93 32 93.6 22Q93.7 19 96 19T98.4 22Q99 32 100.2 33Z','#f0f0f2'));
+const gear = '<g transform="rotate(5 96 96)">' + teeth + '</g>' +
+    band(59,'#ececef',8.4) + rotate(3,fill('M96 81Q102 91 116 91H137Q152 91 148 76L157 96L148 116Q152 101 137 101H116Q102 101 96 111Z','#eeeef1')) +
+    disk(96,96,10,'#ececef');
+icon('settings',['#b2b1b7','#8a898f','#605f64'],soft +
+    '<filter id="silhouette"><feFlood flood-color="#14131b"/><feComposite in2="SourceAlpha" operator="in"/></filter>' +
+    shade(`<g filter="url(#silhouette)">${gear}</g>`,.36,4) +
+    rotate(24,fill('M90 61Q94 59 94 51Q96 46 98 51Q98 59 102 61Z','#c7c6ca')) +
+    band(36.5,'#c7c6ca',3) + gear + band(55.6,'white',1.25) + disk(96,96,6.3,'#79787e'));
+
+const ticks = Array.from({length:60},(_,i) => {
+    const major = i%5===0;
+    const angle = i*Math.PI/30;
+    const radius = 86/Math.pow(Math.sin(angle)**4+Math.cos(angle)**4,.25);
+    const len = major ? (i%15===0 ? 17 : 28) : 12;
+    return `<g transform="rotate(${i*6} 96 96)">${line('M96 '+(96-radius)+'v'+len,major?'#404043':'#bcbcbf',major?2.8:1.9)}</g>`;
+}).join('');
+icon('clock',light,ticks +
+    line('M85 41L89 38V54M97 42C98 35 109 37 106 44L97 54H107M145 91C146 85 157 87 154 93Q153 96 149 96C160 96 154 108 145 102', '#424244',3) +
+    line('M37 102Q46 111 46 95C46 85 35 86 35 94C35 100 46 99 46 94M101 142Q91 134 91 150C91 160 102 159 102 151C102 145 91 146 91 151','#424244',3) +
+    line('M96 96L62 82M96 96L30 123','#101013',8.5) + disk(96,96,7,'#151519') +
+    line('M96 84V170','#ff9600',3.4) + disk(96,96,4,'#ff9600') + disk(96,96,1.9,'white'));
+
+const leaf = 'M96 55Q77 42 48 45Q36 46 36 57V130Q36 139 44 137Q70 130 96 145Z';
+icon('books',['#ff9e00','#fa641f'],soft + shade(rect(26,53,140,94,13,'#d94a00'),.25) +
+    rect(26,53,140,94,13,'#ffb06c') +
+    '<linearGradient id="page" x1=".8" y1=".05" x2=".2" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ffd0a8"/></linearGradient>' +
+    [1,-1].map(i=>`<g transform="translate(${96-96*i} 0) scale(${i} 1)"><path d="${leaf}" ${edge} fill="url(#page)"/></g>`).join(''));
+
+const greenGlass = ['#fff','#fcfffd','#e1f7e4','#bceec4','#96e3a4'];
+const bubble = 'M96 38C128 38 165 55 165 95C165 137 119 164 66 149Q55 155 36 155Q47 149 43 136C4 85 44 38 96 38Z';
+const receiver = 'M50 37Q60 31 65 38L81 65Q85 71 77 83Q73 89 81 98L98 115Q106 121 113 117Q126 108 132 112L154 126Q162 131 155 142C130 185 32 104 36 57Q37 44 50 37Z';
+for (const [name,d] of [['phone',receiver],['messages',bubble]]) {
+    icon(name,green,soft + (name==='messages' ? '<g transform="translate(0 -3)">' : '<g>') + shade(fill(d,'#008d23'),.28) +
+        `<path d="${d}" fill="${fg}" stroke="#fff" stroke-width="2" stroke-opacity=".74"/></g>`,greenGlass);
+}
+const rods = ['M85 43L145 146','M36 119H156','M107 43L47 146'];
+icon('appstore',['#23b8fb','#1f89f6','#1a63f0'],soft +
+    gradient('rod',['#e5ffff','#b4e2ff','#7dbaff']) + rods.map((d,i) =>
+        shade(line(d,'#003994',17),.36,4) + line(d,'#d2f4ff',16.6) + line(d,i===1?'#a1d5ff':'url(#rod)',14.4)).join(''));
+
+icon('contacts',['#ddddcf','#d2d2c4'],soft +
+    ['#00c5ff','#ff9600','#00d87f'].map((c,i) =>
+        shade(rect(151,60*i,36,62,0,c),.15,0) + rect(168,60*i,24,75,0,c)).join('') +
+    disk(82,95,64,'#a5a195') + disk(82,78,26,fg) +
+    fill('M35 138Q82 94 129 138Q82 181 35 138Z','#f1f1ee'),['#fff','#f9f9f9']);
+icon('wallet',['#343434','#121212'],soft + shade(rect(24,43,144,107,16,'black'),.45,5) +
+    rect(24,43,144,107,16,'#e0dacf') +
+    ['#12a1f2','#ffc309','#f6614c'].map((c,i) => rect(33,52+i*14,126,66,8,c) + line('M41 '+(53+i*14)+'h110','#fff7',1.7)).join('') +
+    `<path d="M25 98H59C78 98 77 117 96 117S114 98 133 98H167V134Q167 149 152 149H40Q25 149 25 134Z" ${edge} fill="${fg}"/>`,
+    ['#f4e1d7','#dfc2b5','#c7b4a8']);
+
+icon('game_hub',['#ff6949','#ff0e00'],
+    `<path ${edge} d="M40 67Q47 49 96 49T152 67L166 109C176 143 148 150 134 132L123 119H69L58 132C44 150 16 143 26 109Z" fill="${fg}"/>`+
+    line('M59 85H85M72 72V98','#ff381f',9)+disk(128,77,7.5,'#ff381f')+disk(113,92,7.5,'#ff381f'),
+    ['white','#ffe7e3','#ffaea4']);
+const news = 'M36 53Q36 36 53 36H64Q70 36 74 40L152 118Q156 122 156 128V139Q156 156 139 156H128Q122 156 118 152L40 74Q36 70 36 64ZM107 39Q104 36 110 36H139Q156 36 156 53V83Q156 88 153 85Q138 56 107 39ZM36 109Q36 104 39 108Q58 140 85 153Q89 156 83 156H53Q36 156 36 139Z';
+icon('samsung_news',light,soft + shade(fill(news,'#f43656'),.23) + fill(news,fg),['#ff5b70','#ff335c']);
 icon('members',['#09b5ff','#0259db'],
     fill('M36 149V45H65L96 80L127 45H156V149H122V94L96 123L70 94V149Z',fg),['#fff','#baddff']);
 icon('bixby',['#008eee','#4b22e7'],
@@ -122,8 +192,8 @@ icon('youtube_music', pearl, playLight + disk(96,96,78.5,'#f00') +
     fill('M80 71L122 96L80 121Z','url(#play)'));
 const bevel = 'stroke="#fff" stroke-width="1.55" stroke-linejoin="round"';
 icon('discord', ['#5e6eff','#5666fa','#4e5ef4'],
-    `<path ${bevel} fill="${fg}" fill-rule="evenodd" d="M47 50Q61 43 76 41.6L79 48Q96 45.5 113 48L116 41.6Q131 43 145 50C160 73 168 102 165 130Q150 142 130 148L123 136L133 130L131 127Q96 144 61 127L59 130L69 136L62 148Q42 142 27 130C24 102 32 73 47 50ZM59 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0ZM105.8 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0Z"/>`,
-    ['#fff','#f1f3ff','#daddff','#c0c5fc','#a4aef9']);
+    `<path ${bevel} fill="${fg}" fill-rule="evenodd" d="M47 50Q61 43 76 41.6L79 48Q96 45.5 113 48L116 41.6Q131 43 145 50C160.2 73 168.2 102 165 130Q150 142 130 148L123 136L133 130L131 127Q96 144 61 127L59 130L69 136L62 148Q42 142 27 130C23.8 102 31.8 73 47 50ZM59 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0ZM105.8 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0Z"/>`,
+    ['#fff','#eff2ff','#d9dcfe','#bfc4fb','#a3adf9']);
 icon('github', ink,
     `<path ${bevel} fill="${fg}" d="M96 26C56 26 25 58 25 98C25 129 45 155 72 166Q78 168 78 161V147C58 152 56 138 51 134Q47 129 44 128C42 126 50 124 56 131Q64 144 78 138Q79 132 83 129C63 127 50 119 50 96Q50 83 58 74Q55 64 59 55Q65 54 78 62Q96 58 114 62Q127 54 133 55Q137 64 134 74Q142 83 142 96C142 119 129 127 109 129Q114 134 114 144V161Q114 168 120 166C147 155 167 129 167 98C167 58 136 26 96 26Z"/>`,
     ['#fff','#f8f8f8','#e3e3e3','#c7c7c7','#ababab']);
@@ -154,15 +224,18 @@ icon('google_drive', pearl, '<clipPath id="triangle"><path d="M81 30H111Q119 30 
 icon('google_sheets',pearl,fill('M45 37Q45 27 55 27H118L147 56V155Q147 165 137 165H55Q45 165 45 155Z','#00b440')+
     fill('M118 27V56H147Z','#008822')+
     '<path d="M68 84H124V121H68ZM68 102H124M96 84V121" fill="none" stroke="white" stroke-width="8"/>');
-icon('instagram',['#ed00e6','#ff0095','#ff1755'],
-    '<radialGradient id="sun" cx=".34" cy="1.00" r=".79">' +
-    '<stop stop-color="#ffdc00"/><stop offset=".22" stop-color="#ffb300"/>' +
-    '<stop offset=".61" stop-color="#ff3947" stop-opacity=".93"/><stop offset="1" stop-color="#ff1e94" stop-opacity="0"/></radialGradient>' +
-    '<radialGradient id="violet" cx=".07" cy=".02" r=".70" gradientTransform="scale(1 .66)"><stop offset=".23" stop-color="#721bff"/><stop offset="1" stop-color="#b31bff" stop-opacity="0"/></radialGradient>' +
-    fill(shape,'url(#sun)') + fill(shape,'url(#violet)') +
-    '<g fill="none" stroke="url(#fg)" stroke-width="11.5"><rect x="32.5" y="32" width="128" height="128" rx="36"/>' +
-    '<circle cx="96" cy="96" r="29"/></g>' + disk(133,58,8,'#fff'),
-    ['#fff','#fff3ff','#ffceee','#ffafd9','#ffedce']);
+icon('instagram',['#f400df','#ff00bf','#ff009d','#ff0097','#ff00cf'],
+    '<radialGradient id="sun" cx=".34" cy="1.09" r=".83">' +
+    '<stop offset=".22" stop-color="#ffda00"/><stop offset=".43" stop-color="#ff9f00"/>' +
+    '<stop offset=".59" stop-color="#ff641b" stop-opacity=".92"/><stop offset=".75" stop-color="#ff3280" stop-opacity=".59"/><stop offset="1" stop-color="#ff0c68" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="violet" cx=".08" cy=".02" r=".89" gradientTransform="matrix(1 -.26 0 .55 0 .01)"><stop offset=".21" stop-color="#701aff"/><stop offset=".48" stop-color="#8a18ff" stop-opacity=".8"/><stop offset="1" stop-color="#b32cff" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="haze" cx=".05" cy=".52" r=".56"><stop stop-color="#ff553f" stop-opacity=".38"/><stop offset="1" stop-color="#ff7099" stop-opacity="0"/></radialGradient>' +
+    fill(shape,'url(#sun)') + fill(shape,'url(#haze)') + fill(shape,'url(#violet)') +
+    '<linearGradient id="frame" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="27" y2="165">' +
+    '<stop stop-color="#fff"/><stop offset=".54" stop-color="#ffcae9"/><stop offset=".8" stop-color="#ffb3d1"/><stop offset="1" stop-color="#ffe8a3"/></linearGradient>' +
+    '<g fill="none" stroke="url(#frame)" stroke-width="11.5"><rect x="32.4" y="31.5" width="128" height="128" rx="40"/>' +
+    '<circle cx="96" cy="96" r="29.5"/></g>' + disk(133,58,8,'#fff0fb'));
+
 icon('google_meet', paper,
     fill('M26 64L51 39H113L130 56V136L113 153H43L26 136Z','#0089fb')+
     fill('M26 64L51 39V64Z',R)+fill('M51 39H113L130 56V79L105 98V64H51Z',Y)+
@@ -205,13 +278,8 @@ icon('chatgpt',paper,
     rotate(6,line('M74 108.7V63A32 32 0 0 1 137.5 57', '#141416',7.1)));
 
 async function main() {
-    for (const name of ['clock','books','contacts','wallet','netflix'])
-        await stock(name, paper, 198);
-    await stock('camera', ['#d1d1d1','#999'], 199, 'lens');
-    await stock('phone', green, 194, 'green');
-    await stock('messages', green, 194, 'green');
-    for (const [name,size] of Object.entries({photos:198, pinterest:192}))
-        await stock(name, paper, size, 'white');
+    await stock('netflix', paper, 198);
+    await stock('pinterest', paper, 192, 'white');
     for (const [name, svg] of Object.entries(art)) {
         const output = path.join(dir,'ios26_lg_' + name + '.webp');
         await sharp(Buffer.from(svg)).resize(192).webp({lossless:true}).toFile(output);
