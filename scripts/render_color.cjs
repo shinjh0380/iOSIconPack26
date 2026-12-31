@@ -277,12 +277,43 @@ icon('notion',paper,
 icon('chatgpt',paper,
     rotate(6,line('M74 108.7V63A32 32 0 0 1 137.5 57', '#141416',7.1)));
 
+// Compensate for launcher downsampling only at high-contrast symbol edges.
+// Each entry sets the contrast threshold, light and dark side gains and optional step limit.
+const edgeTuning = {
+    phone: [37, .08, .18, 8],
+    messages: [16, .16, .14],
+    discord: [32, .11, .14]
+};
+
+async function sharpenSymbol(image, [threshold, lightGain, darkGain, limit = 12]) {
+    const {data, info} = await image.raw().toBuffer({resolveWithObject:true});
+    const {width, height, channels} = info;
+    const result = Buffer.from(data);
+    const dx = 3*channels, dy = dx*width;
+    // Leave the outer rim, alpha and the low-contrast gradients intact.
+    for (let y=16; y<height-16; y++) {
+        for (let x=16; x<width-16; x++) {
+            for (let c=0; c<3; c++) {
+                const i = (y*width+x)*channels+c;
+                const diff = data[i] - (data[i-dx]+data[i+dx]+data[i-dy]+data[i+dy])/4;
+                if (Math.abs(diff)<threshold) continue;
+                const gain = diff>0 ? lightGain : darkGain;
+                const step = Math.max(-limit, Math.min(limit, Math.round(diff*gain)));
+                result[i] = Math.max(0, Math.min(255, data[i]+step));
+            }
+        }
+    }
+    return sharp(result, {raw:{width,height,channels}});
+}
+
 async function main() {
     await stock('netflix', paper, 198);
     await stock('pinterest', paper, 192, 'white');
     for (const [name, svg] of Object.entries(art)) {
         const output = path.join(dir,'ios26_lg_' + name + '.webp');
-        await sharp(Buffer.from(svg)).resize(192).webp({lossless:true}).toFile(output);
+        let image = sharp(Buffer.from(svg)).resize(192);
+        if (edgeTuning[name]) image = await sharpenSymbol(image, edgeTuning[name]);
+        await image.webp({lossless:true}).toFile(output);
     }
     console.log('Rendered', Object.keys(art).length, 'color icons');
 }
