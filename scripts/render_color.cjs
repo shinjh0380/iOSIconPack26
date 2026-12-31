@@ -5,7 +5,7 @@ const dir = path.resolve('app/src/main/res/drawable-xxxhdpi');
 const art = {};
 const paper = ['#fff', '#fff', '#f7f7f7', '#e9e9e9'];
 const ink = ['#2b2b2b', '#0a0a0b'];
-const green = ['#57f371', '#23bf3e'];
+const green = ['#5af674', '#22bf3c'];
 const frost = ['#fff', '#fbfbff', '#c2ceff', '#929ffb'];
 const shape = 'M52 0H140Q192 0 192 52V140Q192 192 140 192H52Q0 192 0 140V52Q0 0 52 0Z';
 
@@ -143,12 +143,12 @@ icon('books',['#ff9e00','#fa641f'],soft + shade(rect(26,53,140,94,13,'#d94a00'),
     '<linearGradient id="page" x1=".8" y1=".05" x2=".2" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#ffd0a8"/></linearGradient>' +
     [1,-1].map(i=>`<g transform="translate(${96-96*i} 0) scale(${i} 1)"><path d="${leaf}" ${edge} fill="url(#page)"/></g>`).join(''));
 
-const greenGlass = ['#fff','#fcfffd','#e1f7e4','#bceec4','#96e3a4'];
-const bubble = 'M96 38C128 38 165 55 165 95C165 137 119 164 66 149Q55 155 36 155Q47 149 43 136C4 85 44 38 96 38Z';
-const receiver = 'M50 37Q60 31 65 38L81 65Q85 71 77 83Q73 89 81 98L98 115Q106 121 113 117Q126 108 132 112L154 126Q162 131 155 142C130 185 32 104 36 57Q37 44 50 37Z';
+const greenGlass = ['#fff','#fbfffc','#dff9e2','#bdedc5','#99e6a6'];
+const bubble = 'M96 36C135 36 165 59 165 92.7S135 150 96 150Q75 149.5 57 141Q48 149 34 149.5Q45 140 38 127C30 116 27 106 27 92.7C27 59 57 36 96 36Z';
+const receiver = 'M48 36Q54 32 59 39L71.5 59.5Q76 66 69 75Q63 82 71 92Q82 107 100 120Q107 127 115 120Q124 115 129 117L151 131Q159 136 153 144C122 185 33 90 35 57Q35 43 48 36Z';
 for (const [name,d] of [['phone',receiver],['messages',bubble]]) {
-    icon(name,green,soft + (name==='messages' ? '<g transform="translate(0 -3)">' : '<g>') + shade(fill(d,'#008d23'),.28) +
-        `<path d="${d}" fill="${fg}" stroke="#fff" stroke-width="2" stroke-opacity=".74"/></g>`,greenGlass);
+    icon(name,green,soft + shade(fill(d,'#008d23'),.20) +
+        `<path d="${d}" fill="${fg}" stroke="#fff" stroke-width="1.9" stroke-linejoin="round" stroke-opacity=".74"/>`,greenGlass);
 }
 const rods = ['M85 43L145 146','M36 119H156','M107 43L47 146'];
 icon('appstore',['#23b8fb','#1f89f6','#1a63f0'],soft +
@@ -190,12 +190,12 @@ icon('youtube', pearl, playLight +
 icon('youtube_music', pearl, playLight + disk(96,96,78.5,'#f00') +
     '<circle cx="96" cy="96" r="45" stroke="url(#play)" stroke-width="7.6" fill="none"/>' +
     fill('M80 71L122 96L80 121Z','url(#play)'));
-const bevel = 'stroke="#fff" stroke-width="1.55" stroke-linejoin="round"';
+const bevel = width => `stroke="#fff" stroke-width="${width}" stroke-linejoin="round"`;
 icon('discord', ['#5e6eff','#5666fa','#4e5ef4'],
-    `<path ${bevel} fill="${fg}" fill-rule="evenodd" d="M47 50Q61 43 76 41.6L79 48Q96 45.5 113 48L116 41.6Q131 43 145 50C160.2 73 168.2 102 165 130Q150 142 130 148L123 136L133 130L131 127Q96 144 61 127L59 130L69 136L62 148Q42 142 27 130C23.8 102 31.8 73 47 50ZM59 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0ZM105.8 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0Z"/>`,
+    `<path ${bevel(1.75)} fill="${fg}" fill-rule="evenodd" d="M47.5 50.4Q61 43.5 76 41.6L79.5 49Q96 46 112.5 49L116 41.6Q131 43.5 144.5 50.4C160.9 73 167.7 102 165 129.8Q150 141 131 147.5L124 136.5L135 131L133 126.5Q96 143.5 59 126.5L57 131L68 136.5L61 147.5Q42 141 27 129.8C24.3 102 31.1 73 47.5 50.4ZM58.6 99.8a13.9 15.4 0 1 0 27.8 0a13.9 15.4 0 1 0 -27.8 0ZM105.6 99.8a13.9 15.4 0 1 0 27.8 0a13.9 15.4 0 1 0 -27.8 0Z"/>`,
     ['#fff','#eff2ff','#d9dcfe','#bfc4fb','#a3adf9']);
 icon('github', ink,
-    `<path ${bevel} fill="${fg}" d="M96 26C56 26 25 58 25 98C25 129 45 155 72 166Q78 168 78 161V147C58 152 56 138 51 134Q47 129 44 128C42 126 50 124 56 131Q64 144 78 138Q79 132 83 129C63 127 50 119 50 96Q50 83 58 74Q55 64 59 55Q65 54 78 62Q96 58 114 62Q127 54 133 55Q137 64 134 74Q142 83 142 96C142 119 129 127 109 129Q114 134 114 144V161Q114 168 120 166C147 155 167 129 167 98C167 58 136 26 96 26Z"/>`,
+    `<path ${bevel(1.55)} fill="${fg}" d="M96 26C56 26 25 58 25 98C25 129 45 155 72 166Q78 168 78 161V147C58 152 56 138 51 134Q47 129 44 128C42 126 50 124 56 131Q64 144 78 138Q79 132 83 129C63 127 50 119 50 96Q50 83 58 74Q55 64 59 55Q65 54 78 62Q96 58 114 62Q127 54 133 55Q137 64 134 74Q142 83 142 96C142 119 129 127 109 129Q114 134 114 144V161Q114 168 120 166C147 155 167 129 167 98C167 58 136 26 96 26Z"/>`,
     ['#fff','#f8f8f8','#e3e3e3','#c7c7c7','#ababab']);
 
 const G = '#00ac49', B = '#0086ff', R = '#ff4336', Y = '#ffbe00', D = '#0064d8';
