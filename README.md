@@ -55,19 +55,18 @@ The current download, v1.2.7, has iOS 14 to 18 and iOS 26 Liquid Glass. iOS 27, 
 - **762 raster icons.** The catalog combines 737 era and appearance variants with 25 exact icons for popular third-party apps.
 - **Broad app coverage.** 710 component mappings connect the artwork to common Android apps and system tools.
 - **Android themed icons.** Every catalog icon includes a monochrome vector and a transparent glyph variant. In Lawnchair you can pick the pack as the themed icon source, so mapped apps get its glyphs when themed icons are on. Lawnchair 16 puts apps' own themed icons first, so move the pack above them (see [Install](#install)).
-- **A calendar that shows the date.** In Lawnchair, Nova and Kvaesitso the Calendar icon changes every day to show today's date. Other launchers show the regular iOS 18 Calendar icon.
-- **A clock that keeps time.** In Lawnchair and Kvaesitso the Clock icon's hands move with the real time, second hand included, and the themed version ticks too. Other launchers show it at 10:09, the way Apple draws it.
+- **Clock and Calendar.** The iOS 26 color icons are static. Keep the original app icons if you need a live date or time.
 - **A tile for apps the pack doesn't cover.** In Kvaesitso, an app without a pack icon sits at three-quarter size on a light tile, so it lines up with the rest. Lawnchair shows those apps as they are.
 - **Shape preview.** The Preview Icon Shapes card shows every era cropped the way launchers crop icons, from squircle and circle to teardrop.
 - **Side by side with your apps.** Compare With Your Apps puts your current icons next to the pack's, in any era, and counts how many of your apps are covered. No icon yet lists the rest by name, with a button that takes you to Request an Icon. It all happens on your phone.
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
 - **No ads or tracking.** There are no analytics and nothing to buy. Google Play billing, Google Play services and Google's license check aren't in the app at all.
 
-The default app mapping uses the iOS 18 set. You can still browse every era in the dashboard and choose individual alternatives through launchers that provide an icon picker.
+This fork defaults to the iOS 26 Liquid Glass color set. It includes One UI launcher activities for Calendar, Messages, My Files and Galaxy Store. Tips uses Books and Samsung Pass uses Wallet. You can still browse every era in the dashboard and choose individual alternatives through launchers that provide an icon picker.
 
 ## Install
 
-You need a launcher that accepts third-party icon packs. If you're picking one, start with Lawnchair or Kvaesitso. Both are free and open source, and both read the whole pack. Lawnchair keeps the icon list it read before you update the pack, so new icons and the live Clock won't show until you force-stop Lawnchair in your phone's app settings. For themed icons in Lawnchair 16, open Settings > General > Themed icons, turn them on, pick iOS Icon Pack as the Themed icon pack, and drag it above Icons from supported apps under What to apply first. Lawnchair 16 lists apps' own themed icons first, so otherwise the pack's glyphs only show for apps without one. Kvaesitso reads the pack again by itself after an update.
+You need a launcher that accepts third-party icon packs. If you're picking one, start with Lawnchair or Kvaesitso. Both are free and open source, and both read the whole pack. Lawnchair keeps the icon list it read before you update the pack, so new icons won't show until you force-stop Lawnchair in your phone's app settings. For themed icons in Lawnchair 16, open Settings > General > Themed icons, turn them on, pick iOS Icon Pack as the Themed icon pack, and drag it above Icons from supported apps under What to apply first. Lawnchair 16 lists apps' own themed icons first, so otherwise the pack's glyphs only show for apps without one. Kvaesitso reads the pack again by itself after an update.
 
 Niagara, Smart Launcher, Action Launcher, Apex, ADW, OnePlus Launcher and Projectivy work too. Nova still applies the pack, though its original developer left the project in September 2025. Samsung phones apply packs through Theme Park, and you'll need to apply the pack there again after each update so new icons show up ([Samsung and Oppo phones](#samsung-and-oppo-phones) has the steps). Stock Pixel Launcher still has no third-party icon-pack picker (as of December 2026).
 

@@ -108,11 +108,23 @@ class KeywordComponentTest(unittest.TestCase):
         entries = self.icontool._grayscale_icon_map_entries(self.APPFILTER, mono_names={"ios18_phone_mono"})
         self.assertEqual(entries, [("com.android.dialer", "ios18_phone_mono")])
 
+    def test_one_ui_color_defaults(self) -> None:
+        text = (REPO_ROOT / "app/src/main/res/xml/appfilter.xml").read_text(encoding="utf-8")
+        expected = {
+            "com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity": "calendar",
+            "com.samsung.android.messaging/com.android.mms.ui.ConversationComposer": "messages",
+            "com.sec.android.app.myfiles/com.sec.android.app.myfiles.ui.MainActivity": "files",
+            "com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.SamsungAppsMainActivity": "appstore",
+        }
+        for component, icon in expected.items():
+            with self.subTest(component=component):
+                self.assertIn(f'component="ComponentInfo{{{component}}}" drawable="ios26_lg_{icon}"', text)
+
     def test_shipped_appfilter_maps_every_keyword(self) -> None:
         text = (REPO_ROOT / "app/src/main/res/xml/appfilter.xml").read_text(encoding="utf-8")
         for keyword in sorted(self.validator.NOVA_KEYWORD_COMPONENTS):
             with self.subTest(keyword=keyword):
-                self.assertIn(f'<item component="{keyword}" drawable="ios18_', text)
+                self.assertIn(f'<item component="{keyword}" drawable="ios26_lg_', text)
         spec = importlib.util.spec_from_file_location("gen_gallery_under_test", REPO_ROOT / "scripts" / "gen_gallery.py")
         gallery = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(gallery)
