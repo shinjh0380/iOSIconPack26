@@ -213,12 +213,11 @@ GENERATED_SOURCE_URL = "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fet
 # Color overrides have their own offline renderer. Keep fetches from overwriting them.
 COLOR_RENDERER = "scripts/render_color.cjs"
 COLOR_STOCK = set((
-    "clock instagram books contacts wallet netflix camera phone messages chrome "
-    "google_search photos pinterest"
+    "clock books contacts wallet netflix camera phone messages photos pinterest"
 ).split())
 COLOR_DRAWN = set((
     "notes reminders files settings appstore game_hub samsung_news members bixby smart_switch "
-    "youtube youtube_music discord github gmail google_drive google_sheets google_meet "
+    "youtube youtube_music discord github instagram chrome google_search gmail google_drive google_sheets google_meet "
     "google_maps play_store gemini antigravity naver inflearn kakao parsec focusflight "
     "yes24 notion chatgpt"
 ).split())

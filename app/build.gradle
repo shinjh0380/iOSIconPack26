@@ -35,6 +35,7 @@ def normalizeSha256 = { value ->
 // AGP 9 refuses providers in the AndroidSourceSet DSL, so the generated SVG res folder goes in as a
 // plain File; preBuild still depends on convertSvgSources below.
 def generatedSvgResDir = layout.buildDirectory.dir('generated/res/svgProcessor/main').get().asFile
+def colorResDir = layout.buildDirectory.dir('generated/res/colorIcons/main').get().asFile
 
 def findApksigner = {
     def buildToolsDir = new File(androidComponents.sdkComponents.sdkDirectory.get().asFile, 'build-tools')
@@ -125,6 +126,7 @@ android {
 
     sourceSets {
         main.res.srcDir generatedSvgResDir
+        main.res.srcDir colorResDir
         // WebP copies of Blueprint's launcher logos; see scripts/gen_blueprint_webp.py.
         main.res.srcDir 'src/main/res-blueprint'
     }
@@ -159,8 +161,18 @@ tasks.register('convertSvgSources', SvgToVectorDrawableTask) {
     outputDir.set(layout.buildDirectory.dir('generated/res/svgProcessor/main/drawable'))
 }
 
+// Preserve the original 192 px when an xhdpi theme editor decodes the icons.
+// Otherwise Android halves the xxxhdpi bitmaps before the launcher scales them up.
+tasks.register('prepareColorIcons', Sync) {
+    from('src/main/res/drawable-xxxhdpi') {
+        ['chrome', 'discord', 'github', 'gmail', 'google_drive', 'google_search', 'google_sheets',
+         'instagram', 'youtube', 'youtube_music'].each { include "ios26_lg_${it}.webp" }
+    }
+    into new File(colorResDir, 'drawable-xhdpi')
+}
+
 tasks.named('preBuild').configure {
-    dependsOn 'convertSvgSources'
+    dependsOn 'convertSvgSources', 'prepareColorIcons'
 }
 
 tasks.register('verifyPublishReleaseSigning') {

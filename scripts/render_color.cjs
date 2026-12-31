@@ -67,7 +67,6 @@ async function stock(name, colors, size, mode = 'full') {
     }
     let layer = sharp(data, {raw:{width:192,height:192,channels:4}});
     if (mode === 'lens') layer = layer.modulate({saturation:0.8}).blur(0.65);
-    if (name === 'chrome') layer = layer.linear([1.1,1.06,1.03], [0,4,0]);
     const png = await layer.png().toBuffer();
     const img = `<image x="${96-size/2}" y="${96-size/2}" width="${size}" height="${size}" xlink:href="data:image/png;base64,${png.toString('base64')}"/>`;
     if (mode === 'green') {
@@ -112,29 +111,58 @@ icon('smart_switch',['#3960fd','#4813ce'],
     disk(131,66,12,'#f0f6ff')+disk(57,125,12,'#a4baff'));
 
 // Media and Google apps
-const red = ['#ff0800', '#f90000'];
-const play = fill('M81 69L123 96L81 123Z', 'url(#play)');
-const playLight = gradient('play',['#fff','#f5f5f6','#ececef']);
-icon('youtube', paper, playLight+
-    `<path d="M96 44C149 44 159 45 164 58C169 69 169 122 164 133C159 146 149 147 96 147S33 146 28 133C23 122 23 69 28 58Q33 44 96 44" fill="${fg}" stroke="#ff5048" stroke-width="1.5"/>` + play, red);
-icon('youtube_music', paper, playLight + disk(96,96,79,fg) +
-    '<circle cx="96" cy="96" r="45" stroke="#fff" stroke-width="8" fill="none"/>'+play,red);
-icon('discord', ['#5c6dff','#4c5cef'],
-    `<path ${edge} fill="${fg}" fill-rule="evenodd" d="M47 50Q61 43 77 41L80 48Q96 45 112 48L115 41Q132 43 145 50Q169 87 165 130Q150 142 130 148L123 136L135 130L132 127Q96 144 60 127L57 130L69 136L62 148Q42 142 27 130Q23 87 47 50ZM59 101a13 15 0 1 0 26 0a13 15 0 1 0 -26 0ZM107 101a13 15 0 1 0 26 0a13 15 0 1 0 -26 0Z"/>`);
-icon('github', ink, fill('M96 24C56 24 24 56 24 96C24 128 45 155 73 165Q80 167 80 160V146C58 151 55 137 50 132C46 126 41 126 42 123Q50 120 57 129Q64 139 80 134Q81 126 86 122C65 120 49 112 49 86Q49 72 59 62Q56 52 60 41Q70 40 84 49Q96 46 108 49Q122 40 132 41Q136 52 133 62Q143 72 143 86C143 112 127 120 106 122Q113 128 113 140V160Q113 167 119 165C147 155 168 128 168 96C168 56 136 24 96 24Z',fg),['#fff','#eaeaea','#afafb2']);
+const pearl = ['#fff','#fff','#f9f9f9','#f4f4f4','#eee'];
+const playLight = gradient('play',['#fff','#f8f8f8','#f2f2f2']);
+icon('youtube', pearl, playLight +
+    fill('M96 43C119 43 142 43 152 44.5Q162 46 165 58C170.5 78 170.5 111 165 131Q162 143 152 144.5C132 146.5 60 146.5 40 144.5Q30 143 27 131C21.5 111 21.5 78 27 58Q30 46 40 44.5Q52 43 96 43Z','#f00') +
+    line('M35 48Q38 44 96 44T157 48','#ff4848',1.3) +
+    fill('M81 67L123 94.5L81 122Z','url(#play)'));
+icon('youtube_music', pearl, playLight + disk(96,96,78.5,'#f00') +
+    '<circle cx="96" cy="96" r="45" stroke="url(#play)" stroke-width="7.6" fill="none"/>' +
+    fill('M80 71L122 96L80 121Z','url(#play)'));
+const bevel = 'stroke="#fff" stroke-width="1.55" stroke-linejoin="round"';
+icon('discord', ['#5e6eff','#5666fa','#4e5ef4'],
+    `<path ${bevel} fill="${fg}" fill-rule="evenodd" d="M47 50Q61 43 76 41.6L79 48Q96 45.5 113 48L116 41.6Q131 43 145 50C160 73 168 102 165 130Q150 142 130 148L123 136L133 130L131 127Q96 144 61 127L59 130L69 136L62 148Q42 142 27 130C24 102 32 73 47 50ZM59 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0ZM105.8 100a13.6 15.2 0 1 0 27.2 0a13.6 15.2 0 1 0 -27.2 0Z"/>`,
+    ['#fff','#f1f3ff','#daddff','#c0c5fc','#a4aef9']);
+icon('github', ink,
+    `<path ${bevel} fill="${fg}" d="M96 26C56 26 25 58 25 98C25 129 45 155 72 166Q78 168 78 161V147C58 152 56 138 51 134Q47 129 44 128C42 126 50 124 56 131Q64 144 78 138Q79 132 83 129C63 127 50 119 50 96Q50 83 58 74Q55 64 59 55Q65 54 78 62Q96 58 114 62Q127 54 133 55Q137 64 134 74Q142 83 142 96C142 119 129 127 109 129Q114 134 114 144V161Q114 168 120 166C147 155 167 129 167 98C167 58 136 26 96 26Z"/>`,
+    ['#fff','#f8f8f8','#e3e3e3','#c7c7c7','#ababab']);
 
 const G = '#00ac49', B = '#0086ff', R = '#ff4336', Y = '#ffbe00', D = '#0064d8';
-icon('gmail',paper,
+icon('chrome',pearl,
+    '<clipPath id="wheel"><circle cx="96" cy="96" r="79.5"/></clipPath>' +
+    '<g clip-path="url(#wheel)">' + gradient('leaf',['#00b44e','#009b40']) +
+    gradient('gold',['#ffbd00','#ffca00']) + fill('M0 0H192V192H0Z','#ff3628') +
+    fill('M0 10L62 116L131 116L96 182H0Z','url(#leaf)') +
+    fill('M96 56H192V186H90L131 115Z','url(#gold)') + '</g>' +
+    disk(96,96,40,'#fff') + disk(96,96,32,'#0078f1'));
+icon('google_search',pearl,
+    '<linearGradient id="warm" gradientUnits="userSpaceOnUse" x1="74" y1="42" x2="45" y2="76"><stop stop-color="#ff4748"/><stop offset="1" stop-color="#ffd100"/></linearGradient>' +
+    gradient('cool',['#0085ff','#008cff','#00c463']) +
+    '<linearGradient id="lime" gradientUnits="userSpaceOnUse" x1="42" y1="119" x2="87" y2="150"><stop stop-color="#ffd100"/><stop offset=".58" stop-color="#00c518"/><stop offset="1" stop-color="#00bf63"/></linearGradient>' +
+    '<path d="M133 54A55 55 0 0 0 47.5 119" fill="none" stroke="url(#warm)" stroke-width="29"/>' +
+    '<path d="M47.2 118.5A55 55 0 0 0 132 139" fill="none" stroke="url(#lime)" stroke-width="29"/>' +
+    fill('M98 84H163C168 114 156 144 130 157L112 134Q130 128 135 110H98Z','url(#cool)'));
+icon('gmail',pearl,
     fill('M28 68H59V146H37Q28 146 28 137Z','#0062ff')+fill('M133 68H164V137Q164 146 155 146H133Z',G)+
-    fill('M28 72V63Q32 39 53 50L96 83L139 50Q160 39 164 63V72L96 123Z',R)+
-    fill('M28 73V63Q32 39 53 50L59 55V96Z','#e31b12')+fill('M164 73V63Q160 39 139 50L133 55V96Z',Y));
-icon('google_drive', paper, '<clipPath id="triangle"><path d="M82 32H110Q118 32 122 39L165 111Q169 117 165 124L149 153Q146 159 139 159H53Q46 159 43 153L27 124Q23 117 27 111L70 39Q74 32 82 32Z"/></clipPath>'+
-    '<g clip-path="url(#triangle)">'+fill('M16 26H176V164H16Z M96 75L72 116H120Z',G)+
-    fill('M70 31H120L170 116H120Z',Y)+fill('M22 116H170L144 164H48Z',B)+
-    fill('M21 116H72L47 161Z',D)+fill('M120 116H171L145 161Z',R)+fill('M70 31H122L96 75Z','#008533')+'</g>');
-icon('google_sheets',paper,fill('M45 38Q45 28 55 28H114L147 61V155Q147 165 137 165H55Q45 165 45 155Z',G)+
-    fill('M114 28V61H147Z','#00833a')+
-    '<path d="M67 84H125V123H67ZM67 103H125M96 103V123" fill="none" stroke="white" stroke-width="7"/>');
+    fill('M28 70V60Q31 38 52 49L96 82L140 49Q161 38 164 60V70L96 121Z',R)+
+    fill('M28 70V60Q31 38 52 49L59 54V93Z','#e31b12')+fill('M164 70V60Q161 38 140 49L133 54V93Z',Y));
+icon('google_drive', pearl, '<clipPath id="triangle"><path d="M81 30H111Q119 30 123 37L164 109Q168 116 164 123L148 151Q144 157 137 157H55Q48 157 44 151L28 123Q24 116 28 109L69 37Q73 30 81 30Z"/></clipPath>'+
+    '<g clip-path="url(#triangle)">'+fill('M16 26H176V164H16Z M96 71L71 114H121Z','#00b33e')+
+    fill('M71 29H119L170 114H121Z',Y)+fill('M22 114H170L144 164H48Z',B)+
+    fill('M21 114H71L46 157Z',D)+fill('M121 114H171L146 157Z',R)+fill('M71 29H121L96 71Z','#008822')+'</g>');
+icon('google_sheets',pearl,fill('M45 37Q45 27 55 27H118L147 56V155Q147 165 137 165H55Q45 165 45 155Z','#00b440')+
+    fill('M118 27V56H147Z','#008822')+
+    '<path d="M68 84H124V121H68ZM68 102H124M96 84V121" fill="none" stroke="white" stroke-width="8"/>');
+icon('instagram',['#ed00e6','#ff0095','#ff1755'],
+    '<radialGradient id="sun" cx=".34" cy="1.00" r=".79">' +
+    '<stop stop-color="#ffdc00"/><stop offset=".22" stop-color="#ffb300"/>' +
+    '<stop offset=".61" stop-color="#ff3947" stop-opacity=".93"/><stop offset="1" stop-color="#ff1e94" stop-opacity="0"/></radialGradient>' +
+    '<radialGradient id="violet" cx=".07" cy=".02" r=".70" gradientTransform="scale(1 .66)"><stop offset=".23" stop-color="#721bff"/><stop offset="1" stop-color="#b31bff" stop-opacity="0"/></radialGradient>' +
+    fill(shape,'url(#sun)') + fill(shape,'url(#violet)') +
+    '<g fill="none" stroke="url(#fg)" stroke-width="11.5"><rect x="32.5" y="32" width="128" height="128" rx="36"/>' +
+    '<circle cx="96" cy="96" r="29"/></g>' + disk(133,58,8,'#fff'),
+    ['#fff','#fff3ff','#ffceee','#ffafd9','#ffedce']);
 icon('google_meet', paper,
     fill('M26 64L51 39H113L130 56V136L113 153H43L26 136Z','#0089fb')+
     fill('M26 64L51 39V64Z',R)+fill('M51 39H113L130 56V79L105 98V64H51Z',Y)+
@@ -177,12 +205,12 @@ icon('chatgpt',paper,
     rotate(6,line('M74 108.7V63A32 32 0 0 1 137.5 57', '#141416',7.1)));
 
 async function main() {
-    for (const name of ['clock','instagram','books','contacts','wallet','netflix'])
+    for (const name of ['clock','books','contacts','wallet','netflix'])
         await stock(name, paper, 198);
     await stock('camera', ['#d1d1d1','#999'], 199, 'lens');
     await stock('phone', green, 194, 'green');
     await stock('messages', green, 194, 'green');
-    for (const [name,size] of Object.entries({chrome:200, google_search:185, photos:198, pinterest:192}))
+    for (const [name,size] of Object.entries({photos:198, pinterest:192}))
         await stock(name, paper, size, 'white');
     for (const [name, svg] of Object.entries(art)) {
         const output = path.join(dir,'ios26_lg_' + name + '.webp');
