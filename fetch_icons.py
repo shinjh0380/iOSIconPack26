@@ -210,6 +210,19 @@ GENERATED_LICENSE_NOTE = (
 )
 GENERATED_SOURCE_URL = "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py"
 
+# Color overrides have their own offline renderer. Keep fetches from overwriting them.
+COLOR_RENDERER = "scripts/render_color.cjs"
+COLOR_STOCK = set((
+    "clock instagram books contacts wallet netflix camera phone messages chrome "
+    "google_search photos pinterest"
+).split())
+COLOR_DRAWN = set((
+    "notes reminders files settings appstore game_hub samsung_news members bixby smart_switch "
+    "youtube youtube_music discord github gmail google_drive google_sheets google_meet "
+    "google_maps play_store gemini antigravity naver inflearn kakao parsec focusflight "
+    "yes24 notion chatgpt"
+).split())
+
 # --- Hash cache ---------------------------------------------------------
 
 HASH_CACHE_PATH = RAW_DIR / ".hash_cache.json"
@@ -1128,6 +1141,10 @@ def _render_clock_face_icon(raw: Path, dry_run: bool = False) -> int:
 
 
 def _resize(src: Path, dst: Path, size: int = 192, era: str = "tp") -> bool:
+    if era == "ios26_lg" and dst.stem.removeprefix("ios26_lg_") in COLOR_DRAWN | COLOR_STOCK:
+        if not dst.exists():
+            print(f"Run node {COLOR_RENDERER} to build {dst.name}", file=sys.stderr)
+        return dst.exists()
     try:
         img = Image.open(src).convert("RGBA")
         if era == "ios26_lg":
@@ -1206,6 +1223,13 @@ def _transform_record(era: str, name: str = "") -> dict[str, object]:
         "liquid_glass_material": era in GLASS_ERAS,
         "output_format": "WEBP lossless",
     }
+    if era == "ios26_lg" and name in COLOR_DRAWN | COLOR_STOCK:
+        record.update(
+            drawn_by=COLOR_RENDERER, resize="768 to 192 Lanczos",
+            color_grade={"palette": "per-icon gradients"}, glass_variant="color with inset rim",
+        )
+        if name in COLOR_STOCK:
+            record["drawn_from"] = f"app/src/main/res/drawable-xxxhdpi/ios18_{name}.webp"
     if era == "ios27":
         record["glass_variant"] = "iOS 27: darkened edge, brighter specular rim, stronger diffusion"
     if era in APPEARANCE_SETS:
@@ -1252,6 +1276,19 @@ def _provenance_entry(path: Path) -> dict[str, object]:
     raw_path = (RAW_DIR / _raw_name(name, era)).relative_to(SCRIPT_DIR).as_posix()
     # Calendar days and the clock face are drawn from Apple's art, so they cite it.
     source = "calendar" if _calendar_day(name) else "clock" if name == CLOCK_FACE_NAME else name
+    if era == "ios26_lg" and name in COLOR_DRAWN:
+        return {
+            "file": rel_path,
+            "sha256": _sha256_file(path),
+            "provider": "Local SVG renderer",
+            "source_url": f"https://github.com/shinjh0380/iOSIconPack26/blob/master/{COLOR_RENDERER}",
+            "source_query": f"generated:{name}",
+            "source_name": name,
+            "source_role": "generated_era_variant",
+            "raw_artifact": COLOR_RENDERER,
+            "license_note": LICENSE_NOTE,
+            "transform": _transform_record(era, name),
+        }
     return {
         "file": rel_path,
         "sha256": _sha256_file(path),

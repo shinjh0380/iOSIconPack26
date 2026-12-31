@@ -114,7 +114,6 @@
     <item class="org.telegram.messenger.DefaultIcon" name="ios26_lg_messages" />
     <item class="com.whatsapp.Main" name="ios26_lg_messages" />
     <item class="com.huawei.message.MainActivity" name="ios26_lg_messages" />
-    <item class="com.samsung.android.calendar.main.MainActivity" name="ios26_lg_calendar" />
     <item class="com.miui.calendar.MainActivity" name="ios26_lg_calendar" />
     <item class="com.oneplus.calendar.MainActivity" name="ios26_lg_calendar" />
     <item class="com.appgenix.bizcal.IntroActivity" name="ios26_lg_calendar" />
@@ -271,7 +270,6 @@
     <item class="com.google.android.videos.GoogleTvEntryPoint" name="ios26_lg_tv" />
     <item class="com.google.android.youtube.videos.EntryPointGtv" name="ios26_lg_tv" />
     <item class="com.google.android.videos.activity.LauncherActivity" name="ios26_lg_tv" />
-    <item class="com.samsung.android.app.calendar.activity.MainActivity" name="ios26_lg_calendar" />
     <item class="com.android.mms.ui.ConversationComposer" name="ios26_lg_messages" />
     <item class="com.sec.android.app.myfiles.ui.MainActivity" name="ios26_lg_files" />
     <item class="com.sec.android.app.samsungapps.SamsungAppsMainActivity" name="ios26_lg_appstore" />
@@ -285,4 +283,22 @@
     <item class="com.samsung.android.app.notes.memolist.MemoListActivity" name="ios26_lg_notes" />
     <item class="com.sec.android.app.clockpackage.ClockPackage" name="ios26_lg_clock" />
     <item class="com.netflix.mediaclient.ui.launch.UIWebViewActivity" name="ios26_lg_netflix" />
+    <item class="com.google.android.apps.antigravity.mobile.MobileMainActivity" name="ios26_lg_antigravity" />
+    <item class="com.samsung.android.bixby.assistanthome.AssistantHomeLauncherActivity" name="ios26_lg_bixby" />
+    <item class="com.openai.chatgpt.MainActivity" name="ios26_lg_chatgpt" />
+    <item class="com.focus.focusflight.MainActivity" name="ios26_lg_focusflight" />
+    <item class="com.samsung.android.game.gamehome.app.MainActivity" name="ios26_lg_game_hub" />
+    <item class="com.google.android.apps.bard.shellapp.BardEntryPointActivity" name="ios26_lg_gemini" />
+    <item class="com.github.android.main.MainActivity" name="ios26_lg_github" />
+    <item class="com.inflearnmobile.MainActivity" name="ios26_lg_inflearn" />
+    <item class="com.kakao.talk.activity.SplashActivity" name="ios26_lg_kakao" />
+    <item class="com.samsung.android.voc.LauncherActivity" name="ios26_lg_members" />
+    <item class="com.nhn.android.search.ui.pages.SearchHomePage" name="ios26_lg_naver" />
+    <item class="notion.local.id.MainActivity" name="ios26_lg_notion" />
+    <item class="tv.parsec.client.MainActivity" name="ios26_lg_parsec" />
+    <item class="com.android.vending.AssetBrowserActivity" name="ios26_lg_play_store" />
+    <item class="com.samsung.android.app.spage.main.LauncherActivity" name="ios26_lg_samsung_news" />
+    <item class="com.sec.android.easyMover.ui.launch.LauncherActivity" name="ios26_lg_smart_switch" />
+    <item class="com.yes24.ebook.fourth.MainActivity" name="ios26_lg_yes24" />
+    <item class="com.google.android.apps.youtube.music.activities.MusicActivity" name="ios26_lg_youtube_music" />
 </appmap>

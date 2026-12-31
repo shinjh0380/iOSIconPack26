@@ -11576,26 +11576,70 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_antigravity": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_antigravity.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "14d4c8f7522ff8f91d11f82416aa977a70bec9fb148988265ccb8112d614acf4",
+      "source_name": "antigravity",
+      "source_query": "generated:antigravity",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_appstore": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_appstore.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/appstore_1024.png",
-      "sha256": "1a32ed04fdc96f7e479c98edb3dff3775353c622f00c23213781322fb5b69a6b",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "f38e5a606c892131fcc7a325387af7a859a183d939c3e27769d2a601d3b67d05",
       "source_name": "appstore",
-      "source_query": "1108187803",
-      "source_role": "apple_stock_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?id=1108187803&country=us",
+      "source_query": "generated:appstore",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_bixby": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_bixby.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "242c17f03439797e281d32e245bd5afced8f3768516b767e45e0e15b7f376d74",
+      "source_name": "bixby",
+      "source_query": "generated:bixby",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_books": {
@@ -11603,21 +11647,22 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/books_1024.png",
-      "sha256": "b142268e0dce299279e0cac1b0f3362f78a89972d1a123d81ea14f196266d62c",
+      "sha256": "c4de9c0b4ffb6dc85472200a5fdac43a89486528f0923da8a3792cc9fb435699",
       "source_name": "books",
       "source_query": "364709193",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=364709193&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_books.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_calculator": {
@@ -11669,21 +11714,44 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/camera_1024.png",
-      "sha256": "3841e1231e55e4d70abbb62309af008d8c0257ef6311743a50cfe76dcd08f005",
+      "sha256": "f2818c5b041d41894ffb3689daad4049ef5d75a03eaf234cdaf1b83e47427027",
       "source_name": "camera",
       "source_query": "1584216193",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1584216193&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_camera.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_chatgpt": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_chatgpt.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "424ecda89a3c37ed8ed546e11cd68fd028e81abe1d3639bc07055c49631ffd19",
+      "source_name": "chatgpt",
+      "source_query": "generated:chatgpt",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_chrome": {
@@ -11691,21 +11759,22 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/chrome_1024.png",
-      "sha256": "f7f775224c626ef04225bcf5929c4adaad97218828fa9944553d6965b9e0c5e9",
+      "sha256": "b599db79ef9ba51a62555d7a7bbe1084675400e43ebdb465bea035fe4a9e4926",
       "source_name": "chrome",
       "source_query": "com.google.chrome.ios",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.chrome.ios&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_chrome.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_clock": {
@@ -11713,21 +11782,22 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/clock_1024.png",
-      "sha256": "d689c84f7e750f600483880f79526d4136b8ee6d1ad273a26df0d3e52ff1168b",
+      "sha256": "305d5c1b321844c195d010d93742dbe9f52209581fe3dd7bb74aa6ae8d45fd18",
       "source_name": "clock",
       "source_query": "1584215688",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1584215688&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_clock.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_compass": {
@@ -11757,43 +11827,44 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/contacts_1024.png",
-      "sha256": "692e4970147f3106ada3ed041d8b362a516ab123bdd4227994ae596aa072713b",
+      "sha256": "1d9aa9c4171d316b95e4b8e9639ff23f28661ae909a71f71aead27035b846ed8",
       "source_name": "contacts",
       "source_query": "1069512615",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1069512615&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_contacts.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_discord": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_discord.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/discord_1024.png",
-      "sha256": "def011ff6a8ad7e566e642dbbb3cbd11471e7c51ed08bb304b5e9dd1303f169c",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "756486cc5a26071e2f88f0e5ea61287e0964a88b15fa52f2eaa3deff09b4e825",
       "source_name": "discord",
-      "source_query": "com.hammerandchisel.discord",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.hammerandchisel.discord&country=us",
+      "source_query": "generated:discord",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_facebook": {
@@ -11843,23 +11914,23 @@
     "ios26_lg_files": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_files.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/files_1024.png",
-      "sha256": "2b1beefbfe7118d448364483f46c0df229b74252fa60bda55f3d1bd2282236a3",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "980ba4033787ab02748c427b787530be7e093cf8084580be0eb91901d01dbcd3",
       "source_name": "files",
-      "source_query": "1232058109",
-      "source_role": "apple_stock_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?id=1232058109&country=us",
+      "source_query": "generated:files",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_find_my": {
@@ -11906,26 +11977,114 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_focusflight": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_focusflight.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "b4a4e9c64672074ab207017b7e04e553fa795233ac9abc021255866fcf7bec7e",
+      "source_name": "focusflight",
+      "source_query": "generated:focusflight",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_game_hub": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_game_hub.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "3e7f9c25200fef61bb3cc56a09fcf2eec5d27685252f9a0c5f445a7a1e53826c",
+      "source_name": "game_hub",
+      "source_query": "generated:game_hub",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_gemini": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_gemini.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "11475cd507b72608c6dca86c6e43ae330ee04ec42c9336e5f6fb975a716a0b44",
+      "source_name": "gemini",
+      "source_query": "generated:gemini",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_github": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_github.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "e66ce28b9fafa2d8967e34c2b23c149a5b50ced8c73d4a2b75ee3463e850eb91",
+      "source_name": "github",
+      "source_query": "generated:github",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_gmail": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_gmail.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/gmail_1024.png",
-      "sha256": "046bd5f2a0a1bfb69c8c37bf5b98178856b705e2e4f63f3b55f75121f2ae47fa",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "bd99bfe9f0549f37887b48af9426b50c231d65fe35acec11ab6d8ddcf3fb3dda",
       "source_name": "gmail",
-      "source_query": "com.google.Gmail",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Gmail&country=us",
+      "source_query": "generated:gmail",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_google_calendar": {
@@ -11997,23 +12156,23 @@
     "ios26_lg_google_drive": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_google_drive.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/google_drive_1024.png",
-      "sha256": "53f5f3c2054fa10371beb029553769175fa5d9f338cd2af2cdb6fdd8bbab4d74",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "90ef3dec046b7177f7ecc7187b1529f873925fb6b757f2f58a10df821bb0e08f",
       "source_name": "google_drive",
-      "source_query": "com.google.Drive",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Drive&country=us",
+      "source_query": "generated:google_drive",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_google_keep": {
@@ -12041,45 +12200,45 @@
     "ios26_lg_google_maps": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_google_maps.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/google_maps_1024.png",
-      "sha256": "909a037b5320ec953b9f79d6e53c71f5590e2852e70df9816614ebee1ddf3c58",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "c1b3a48ebabeda726d1a30a3e75adcf021ed12c3e59f6fd2fa557275cc13fbe9",
       "source_name": "google_maps",
-      "source_query": "com.google.Maps",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Maps&country=us",
+      "source_query": "generated:google_maps",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_google_meet": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_google_meet.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/google_meet_1024.png",
-      "sha256": "a847d0158edbc23d4e6f46ade10ed8fc0a736ea8b6543b949d3e949b8d58ece9",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "5d623f2f6983a5c21a66b9c072264f6d7d8be105a7303bb8e0b81015878a5097",
       "source_name": "google_meet",
-      "source_query": "com.google.Tachyon",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Tachyon&country=us",
+      "source_query": "generated:google_meet",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_google_one": {
@@ -12131,43 +12290,44 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/google_search_1024.png",
-      "sha256": "a3802e60ac8e212b1492ddf8158dffd9691df03fb840ba552347ce9e68045c23",
+      "sha256": "4b9eae835807ad22a1cd3863d86886e09d085ab3602b07cedb6803a915b7dc6a",
       "source_name": "google_search",
       "source_query": "com.google.GoogleMobile",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.GoogleMobile&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_google_search.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_google_sheets": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_google_sheets.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/google_sheets_1024.png",
-      "sha256": "cdc636c8dd455ccc4978a80cce3a54794385439eeea202da6f2dc19f1602ab94",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "762a6e9c78e483b7105c85df0530bfe3d4aea65cddeefcea3714355791b64db8",
       "source_name": "google_sheets",
-      "source_query": "com.google.Sheets",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.Sheets&country=us",
+      "source_query": "generated:google_sheets",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_google_slides": {
@@ -12258,26 +12418,71 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_inflearn": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_inflearn.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "2769a388ecbb75f96bf42c362779ff0c38ce80f5620798e1cb94926480b53e87",
+      "source_name": "inflearn",
+      "source_query": "generated:inflearn",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_instagram": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_instagram.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/instagram_1024.png",
-      "sha256": "8d927887caefaaae142a81ebff09792bc5ec96c44a98b0548e902f5097b13dca",
+      "sha256": "a18eb4a52e3e3ff910979e296509dfbedc7361492c3242622f64289f41aedc1e",
       "source_name": "instagram",
       "source_query": "com.burbn.instagram",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.burbn.instagram&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_instagram.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_kakao": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_kakao.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "fae921026d10d40b645d7c48a06d4ace6325303b7baf5ef2b532260a2a599377",
+      "source_name": "kakao",
+      "source_query": "generated:kakao",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_mail": {
@@ -12324,26 +12529,49 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_members": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_members.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "1c67bf8cd862fd7c7e4198aaecf2386d2697436710eb0bf70ef243cd464f5b91",
+      "source_name": "members",
+      "source_query": "generated:members",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_messages": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_messages.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/messages_1024.png",
-      "sha256": "cfc58fccae01351a25910dde93584680fe162c2f0d3f90609b1d476df09142cd",
+      "sha256": "fa5e5500eb85bf88d72fb720cc9d66a3aaa304e58a9f386e7193c9e1b9676878",
       "source_name": "messages",
       "source_query": "1146560473",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1146560473&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_messages.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_music": {
@@ -12368,48 +12596,115 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_naver": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_naver.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "b9ef2b006f3eea39f67597265c3b25448644936bdfc462a6e8ee20036c253b91",
+      "source_name": "naver",
+      "source_query": "generated:naver",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_netflix": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_netflix.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/netflix_1024.png",
-      "sha256": "c9a3e9f5b0fe1d3e279c8658f6bac468e843182f3db1512af32002350cfe41dc",
+      "sha256": "ceed36ff9f71f83c7cfec1a70db6b8623e0e56e5d22f2ab89dbe83d1a9492eee",
       "source_name": "netflix",
       "source_query": "com.netflix.Netflix",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=com.netflix.Netflix&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_netflix.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_notes": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_notes.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/notes_1024.png",
-      "sha256": "1fcb82016f56c30bce177772df465f6ba01ed8e7a8b8761a65ee1aed76ea2bf1",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "499b31ced858b583e4486e309442d9f83eebb5982eea66bece50e46fef32bd91",
       "source_name": "notes",
-      "source_query": "1110145109",
-      "source_role": "apple_stock_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?id=1110145109&country=us",
+      "source_query": "generated:notes",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_notion": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_notion.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "ac2462fe8e0a86a9416ddf55c7dd6bdc16ea07d18d894e6ceb7b33c0617a4050",
+      "source_name": "notion",
+      "source_query": "generated:notion",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_parsec": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_parsec.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "86e9dcf5442f578013366759e6ead10e197791a7349ab579525430a8d52e0fc7",
+      "source_name": "parsec",
+      "source_query": "generated:parsec",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_paypal": {
@@ -12439,21 +12734,22 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/phone_1024.png",
-      "sha256": "5f29d9ec2bf5fdeb9160d5799082c041b911cfce3b6f26f578dd6023df9432a7",
+      "sha256": "916ea25c4b10537b09588d84451f56355fed4a635a6a238bb49395c508f461e5",
       "source_name": "phone",
       "source_query": "1146562108",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1146562108&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_phone.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_photos": {
@@ -12461,21 +12757,22 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/photos_1024.png",
-      "sha256": "8c09cb12c036a426d4d18b6498ad09d91ff629942d853cbf857289ee6fee6e4b",
+      "sha256": "26b20197c1f98d4d0ee911061b15f152e365df2dc64cd631de6d7cac6682411c",
       "source_name": "photos",
       "source_query": "1584215428",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1584215428&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_photos.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_pinterest": {
@@ -12483,21 +12780,44 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/pinterest_1024.png",
-      "sha256": "8dfc10c9db93aeea81c54ec13960bce21340505dfd2257b6979d7b3e84a0138f",
+      "sha256": "433bfbc14e2ec03928107ffc2c0bd2c3bb305888657d78e36f4f81fe5d06fa32",
       "source_name": "pinterest",
       "source_query": "pinterest",
       "source_role": "third_party_era_variant",
       "source_url": "https://itunes.apple.com/lookup?bundleId=pinterest&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_pinterest.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_play_store": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_play_store.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "faf94b2d08e87e323a277b3035c4be56fb1833ae18c45199f02d14e6f5898593",
+      "source_name": "play_store",
+      "source_query": "generated:play_store",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_podcasts": {
@@ -12547,23 +12867,23 @@
     "ios26_lg_reminders": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_reminders.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/reminders_1024.png",
-      "sha256": "e8ef797368633bcec957a77625b19e57efc622dbbaca68ecee290a1ed608b3ea",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "23f4790400f70b125d5c315dd6e849218b7f650a17bcf385009f044950c1a009",
       "source_name": "reminders",
-      "source_query": "1108187841",
-      "source_role": "apple_stock_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?id=1108187841&country=us",
+      "source_query": "generated:reminders",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_robinhood": {
@@ -12610,26 +12930,48 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_samsung_news": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_samsung_news.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "872523a473f50be2b546ea58c54291fd4533879c07e1096e88bec44c01ea778f",
+      "source_name": "samsung_news",
+      "source_query": "generated:samsung_news",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_settings": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_settings.webp",
-      "license_note": "Original artwork drawn by fetch_icons.py and released under the repository's MIT license.",
-      "provider": "fetch_icons.py generated art",
-      "raw_artifact": "icons_raw/settings_lg_1024.png",
-      "sha256": "c8987abfd8de110935b1fc66ec1b20a5e5e22d9ee532fbb1e8c809526d86f64b",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "e986028fb846bbe8bf37bdb6d657a7b7b9e563b0dbccb8826c07bed06c308870",
       "source_name": "settings",
       "source_query": "generated:settings",
       "source_role": "generated_era_variant",
-      "source_url": "https://github.com/SysAdminDoc/iOSIconPack/blob/main/fetch_icons.py",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_shazam": {
@@ -12674,6 +13016,28 @@
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
         "resize": "192x192 Lanczos"
+      }
+    },
+    "ios26_lg_smart_switch": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_smart_switch.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "e66b93fc6a44766e28793a28f1dacf0b4cf95603d7c7b7a34922f1a25e3ef189",
+      "source_name": "smart_switch",
+      "source_query": "generated:smart_switch",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_snapchat": {
@@ -12923,21 +13287,22 @@
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
       "provider": "Apple iTunes Lookup API",
       "raw_artifact": "icons_raw/wallet_1024.png",
-      "sha256": "1d1378fba7b1ece7a0087291fcf9af62ea205b6a2c5243d0fe5c5fdca4a56975",
+      "sha256": "11c1e76f4f93a216c170ea745455625a56769eb52b4e25b4f6290037dcf079c5",
       "source_name": "wallet",
       "source_query": "1160481993",
       "source_role": "apple_stock_era_variant",
       "source_url": "https://itunes.apple.com/lookup?id=1160481993&country=us",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
+        "drawn_from": "app/src/main/res/drawable-xxxhdpi/ios18_wallet.webp",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_weather": {
@@ -12984,26 +13349,70 @@
         "resize": "192x192 Lanczos"
       }
     },
+    "ios26_lg_yes24": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_yes24.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "c6824fbdee2903edd209647831329e98dacf7c679646db0a71e4e1ef6e1d1ad7",
+      "source_name": "yes24",
+      "source_query": "generated:yes24",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
+      }
+    },
     "ios26_lg_youtube": {
       "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_youtube.webp",
       "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
-      "provider": "Apple iTunes Lookup API",
-      "raw_artifact": "icons_raw/youtube_1024.png",
-      "sha256": "e2bf1a1d30db234849ce37ee5a754e2319623830e0ad60d8350dbf6ae40b6062",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "edaeed5b6de7a1313c9c582642285e91a3c3cbab590ded6f86bf02e7960668ce",
       "source_name": "youtube",
-      "source_query": "com.google.ios.youtube",
-      "source_role": "third_party_era_variant",
-      "source_url": "https://itunes.apple.com/lookup?bundleId=com.google.ios.youtube&country=us",
+      "source_query": "generated:youtube",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
       "transform": {
         "color_grade": {
-          "brightness": 1.05,
-          "contrast": 0.95,
-          "saturation": 0.88
+          "palette": "per-icon gradients"
         },
+        "drawn_by": "scripts/render_color.cjs",
         "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
         "liquid_glass_material": true,
         "output_format": "WEBP lossless",
-        "resize": "192x192 Lanczos"
+        "resize": "768 to 192 Lanczos"
+      }
+    },
+    "ios26_lg_youtube_music": {
+      "file": "app/src/main/res/drawable-xxxhdpi/ios26_lg_youtube_music.webp",
+      "license_note": "Source URL is provenance metadata, not a license grant; app icons and trademarks remain with their respective owners.",
+      "provider": "Local SVG renderer",
+      "raw_artifact": "scripts/render_color.cjs",
+      "sha256": "2634ccea3c659a0a00247984371f46c775cc4477fe848815aed2b00ceca2d106",
+      "source_name": "youtube_music",
+      "source_query": "generated:youtube_music",
+      "source_role": "generated_era_variant",
+      "source_url": "https://github.com/shinjh0380/iOSIconPack26/blob/master/scripts/render_color.cjs",
+      "transform": {
+        "color_grade": {
+          "palette": "per-icon gradients"
+        },
+        "drawn_by": "scripts/render_color.cjs",
+        "era": "ios26_lg",
+        "glass_variant": "color with inset rim",
+        "liquid_glass_material": true,
+        "output_format": "WEBP lossless",
+        "resize": "768 to 192 Lanczos"
       }
     },
     "ios26_lg_zoom": {
@@ -18537,7 +18946,7 @@
       }
     }
   },
-  "entry_count": 794,
+  "entry_count": 812,
   "project": "iOSIconPack",
   "schema_version": 1
 }

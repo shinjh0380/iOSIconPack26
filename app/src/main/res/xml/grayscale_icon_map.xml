@@ -334,7 +334,6 @@
     <icon package="com.samsung.android.app.tips" drawable="@drawable/ios26_lg_books_mono" />
     <icon package="com.samsung.android.app.weather" drawable="@drawable/ios26_lg_weather_mono" />
     <icon package="com.samsung.android.calculator" drawable="@drawable/ios26_lg_calculator_mono" />
-    <icon package="com.samsung.android.calendar" drawable="@drawable/ios26_lg_calendar_mono" />
     <icon package="com.samsung.android.camera" drawable="@drawable/ios26_lg_camera_mono" />
     <icon package="com.samsung.android.contacts" drawable="@drawable/ios26_lg_contacts_mono" />
     <icon package="com.samsung.android.dialer" drawable="@drawable/ios26_lg_phone_mono" />

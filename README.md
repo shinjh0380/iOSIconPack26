@@ -62,7 +62,9 @@ The current download, v1.2.7, has iOS 14 to 18 and iOS 26 Liquid Glass. iOS 27, 
 - **Six original wallpapers.** Each included background was designed for this pack and works offline.
 - **No ads or tracking.** There are no analytics and nothing to buy. Google Play billing, Google Play services and Google's license check aren't in the app at all.
 
-This fork defaults to the iOS 26 Liquid Glass color set. It includes One UI launcher activities for Calendar, Messages, My Files and Galaxy Store. Tips uses Books and Samsung Pass uses Wallet. You can still browse every era in the dashboard and choose individual alternatives through launchers that provide an icon picker.
+This fork defaults to the iOS 26 Liquid Glass color set. The color set includes One UI launcher activities for Messages, My Files, Galaxy Store and other Samsung apps. Samsung Calendar has no static mapping. In Theme Park, select Samsung Calendar in the per-app icon editor and choose Reset before saving the theme to retain the native weekday and date. Tips uses Books and Samsung Pass uses Wallet. You can still browse every era in the dashboard and choose individual alternatives through launchers that provide an icon picker.
+
+To rebuild the 43 color overrides offline, make `sharp@0.34.5` available to Node.js and run `node scripts/render_color.cjs` followed by `python fetch_icons.py --write-provenance`. The renderer uses the bundled iOS 18 icons and local vector paths.
 
 ## Install
 

@@ -111,11 +111,15 @@ class KeywordComponentTest(unittest.TestCase):
     def test_one_ui_color_defaults(self) -> None:
         text = (REPO_ROOT / "app/src/main/res/xml/appfilter.xml").read_text(encoding="utf-8")
         expected = {
-            "com.samsung.android.calendar/com.samsung.android.app.calendar.activity.MainActivity": "calendar",
+            "com.google.android.apps.youtube.music/com.google.android.apps.youtube.music.activities.MusicActivity": "youtube_music",
+            "com.github.android/com.github.android.main.MainActivity": "github",
+            "com.samsung.android.game.gamehome/com.samsung.android.game.gamehome.app.MainActivity": "game_hub",
             "com.samsung.android.messaging/com.android.mms.ui.ConversationComposer": "messages",
             "com.sec.android.app.myfiles/com.sec.android.app.myfiles.ui.MainActivity": "files",
             "com.sec.android.app.samsungapps/com.sec.android.app.samsungapps.SamsungAppsMainActivity": "appstore",
         }
+        # Theme Park resolves only static images for Samsung Calendar.
+        self.assertNotIn("ComponentInfo{com.samsung.android.calendar/", text)
         for component, icon in expected.items():
             with self.subTest(component=component):
                 self.assertIn(f'component="ComponentInfo{{{component}}}" drawable="ios26_lg_{icon}"', text)

@@ -559,6 +559,25 @@
     <item drawable="ios26_lg_tv" />
     <item drawable="ios26_lg_voice_memos" />
 
+    <item drawable="ios26_lg_antigravity" />
+    <item drawable="ios26_lg_bixby" />
+    <item drawable="ios26_lg_chatgpt" />
+    <item drawable="ios26_lg_focusflight" />
+    <item drawable="ios26_lg_game_hub" />
+    <item drawable="ios26_lg_gemini" />
+    <item drawable="ios26_lg_github" />
+    <item drawable="ios26_lg_inflearn" />
+    <item drawable="ios26_lg_kakao" />
+    <item drawable="ios26_lg_members" />
+    <item drawable="ios26_lg_naver" />
+    <item drawable="ios26_lg_notion" />
+    <item drawable="ios26_lg_parsec" />
+    <item drawable="ios26_lg_play_store" />
+    <item drawable="ios26_lg_samsung_news" />
+    <item drawable="ios26_lg_smart_switch" />
+    <item drawable="ios26_lg_yes24" />
+    <item drawable="ios26_lg_youtube_music" />
+
     <category title="iOS 26 Clear" />
     <item drawable="ios26clear_amazon" />
     <item drawable="ios26clear_appstore" />
